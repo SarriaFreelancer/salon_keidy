@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key Nails Studio | Tu estilo, nuestra inspiración</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   Key Nails Studio - Official Stylesheet
+   ========================================================================== */
+
+/* CSS Variables */
+:root {
+  --primary-rose: #c8566a;
+  --dark-rose: #b8455e;
+  --light-rose: #df7d8e;
+  --pale-pink: #fdf2f4;
+  --soft-pink: #fae1e6;
+  --ultra-light-pink: #fdf6f7;
+  --border-pink: #fae1e6;
+  --gold-accent: #c97b7b;
+  --text-dark: #2d2020;
+  --text-main: #4a3535;
+  --text-muted: #6a5555;
+  --gradient-rose: linear-gradient(135deg, #df7d8e 0%, #ca6678 50%, #b8455e 100%);
+  --gradient-banner: linear-gradient(100deg, #e58897 0%, #d46f80 50%, #c75c6e 100%);
+}
+
+/* Reset & Global Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-main);
+  background-color: var(--ultra-light-pink);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Typography Helper Classes */
+.font-serif-title {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-cursive {
+  font-family: 'Great Vibes', cursive;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232, 160, 171, 0.25);
+  box-shadow: 0 2px 20px rgba(200, 86, 106, 0.06);
+}
+
+.nav-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid #d4a0a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.logo-k {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-rose);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.logo-sub {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--primary-rose);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+nav a {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+nav a:hover {
+  color: var(--primary-rose);
+}
+
+/* Buttons */
+.btn-rose {
+  background: var(--gradient-rose);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(200, 86, 106, 0.35);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-rose:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(200, 86, 106, 0.45);
+}
+
+.btn-outline {
+  background: white;
+  color: var(--primary-rose);
+  border: 1.5px solid #d4a0a8;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-outline:hover {
+  background: var(--pale-pink);
+  border-color: var(--primary-rose);
+  transform: translateY(-1px);
+}
+
+/* Mobile Menu */
+#mobileMenuBtn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--primary-rose);
+  cursor: pointer;
+}
+
+#mobileMenu {
+  display: none;
+  background: white;
+  border-bottom: 1px solid var(--border-pink);
+  padding: 16px 24px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#mobileMenu.open {
+  display: flex;
+}
+
+#mobileMenu a {
+  display: block;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pale-pink);
+}
+
+#mobileMenu .btn-rose {
+  margin-top: 10px;
+  justify-content: center;
+}
+
+/* Hero Section */
+.hero {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-color: #fef6f8;
+  background-image: 
+    radial-gradient(circle at 25% 40%, #fef6f8 0%, rgba(254, 246, 248, 0.9) 50%, rgba(253, 235, 239, 0.6) 100%);
+}
+
+.hero-art {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-logo-img {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 50%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.3) 85%, transparent 98%);
+  mask-image: radial-gradient(circle at 50% 50%, black 50%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.3) 85%, transparent 98%);
+  filter: contrast(1.02) brightness(1.01);
+}
+
+.hero-text {
+  padding: 60px 40px 60px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.hero-title-italic {
+  font-family: 'Great Vibes', cursive;
+  font-size: 64px;
+  font-weight: 400;
+  color: var(--primary-rose);
+  display: block;
+  line-height: 1.2;
+  margin-top: -4px;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.hero-divider::before, .hero-divider::after {
+  content: '';
+  height: 1px;
+  width: 55px;
+  background: #e8a0ab;
+}
+
+.hero-divider span {
+  color: var(--primary-rose);
+  font-size: 12px;
+}
+
+.hero-desc {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+
+.hero-btns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Sections Title & Dividers */
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--primary-rose);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 10px 0 48px;
+}
+
+.section-divider::before, .section-divider::after {
+  content: '';
+  height: 1.5px;
+  width: 80px;
+  background: #d4808e;
+}
+
+.section-divider span {
+  color: var(--primary-rose);
+  font-size: 15px;
+}
+
+/* Services Section */
+.services {
+  padding: 80px 0;
+  background: white;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  border-radius: 24px;
+  padding: 50px 32px 44px;
+  text-align: center;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 340px;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(200, 86, 106, 0.13);
+}
+
+.card-plain {
+  background: #fff;
+  border: 1.5px solid rgba(230, 200, 210, 0.55);
+}
+
+.card-highlight {
+  background: linear-gradient(160deg, #fdeef2 0%, #f9dde5 60%, #f5ccd7 100%);
+  border: 1.5px solid #e8a0b0;
+}
+
+.card-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: var(--primary-rose);
+  margin-bottom: 22px;
+}
+
+.card-plain .card-icon {
+  background: #fdf2f5;
+}
+
+.card-highlight .card-icon {
+  background: white;
+  box-shadow: 0 4px 14px rgba(200, 86, 106, 0.12);
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.card p {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.card-line {
+  width: 36px;
+  height: 2px;
+  background: #e8a0ab;
+  margin-top: 24px;
+}
+
+/* Gallery Section */
+.gallery {
+  padding: 80px 0;
+  background: #fdf9fb;
+  border-top: 1px solid var(--border-pink);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(180, 70, 90, 0.45) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+}
+
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+
+.overlay span {
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.insta-btn {
+  display: flex;
+  justify-content: center;
+}
+
+
+
+/* About Section */
+.about {
+  padding: 70px 0;
+  background: white;
+  border-top: 1px solid var(--border-pink);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-img-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+.about-img-wrap img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--primary-rose);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.about-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.about-divider::before {
+  content: '';
+  height: 1px;
+  width: 40px;
+  background: #e8a0ab;
+}
+
+.about-divider span {
+  color: var(--primary-rose);
+  font-size: 11px;
+}
+
+.about-content p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--soft-pink);
+  color: var(--primary-rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.check-item span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* CTA Banner */
+.cta-banner {
+  padding: 40px 0;
+  background: var(--ultra-light-pink);
+}
+
+.cta-inner {
+  border-radius: 24px;
+  background: var(--gradient-banner);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.cta-text p {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 300;
+}
+
+.cta-btn {
+  background: white;
+  color: var(--primary-rose);
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Footer Section */
+footer {
+  background: var(--ultra-light-pink);
+  border-top: 1px solid var(--border-pink);
+  padding: 60px 0 28px;
+  color: #666;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border-pink);
+}
+
+.footer-col h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col ul li a {
+  color: #666;
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--primary-rose);
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.contact-list li i {
+  color: var(--primary-rose);
+  width: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soft-pink);
+  color: var(--primary-rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.social-btn:hover {
+  background: var(--primary-rose);
+  color: white;
+}
+
+.map-container {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-pink);
+  height: 120px;
+  width: 100%;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #888;
+}
+
+.footer-bottom p i {
+  color: var(--primary-rose);
+  margin: 0 3px;
+}
+
+/* Floating WhatsApp Button */
+.wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-rose);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(200, 86, 106, 0.5);
+  transition: transform 0.3s ease;
+  animation: waPulse 2.5s infinite;
+}
+
+@keyframes waPulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 86, 106, 0.6); }
+  70% { box-shadow: 0 0 0 16px rgba(200, 86, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 86, 106, 0); }
+}
+
+.wa-float:hover {
+  transform: scale(1.1);
+}
+
+/* Booking Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(30, 10, 15, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-box {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+  animation: modalIn 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #e58897 0%, #c75c6e 100%);
+  padding: 24px;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+.modal-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-header p {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.step-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #fdf9fa;
+  border-bottom: 1px solid var(--border-pink);
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.step-badge.active { background: var(--primary-rose); color: white; }
+.step-badge.done { background: var(--soft-pink); color: var(--primary-rose); }
+.step-badge.pending { background: #eee; color: #888; }
+
+.step-label { font-size: 11px; }
+.step-label.active { font-weight: 700; color: var(--primary-rose); }
+.step-label.pending { color: #aaa; }
+
+.step-sep {
+  height: 1px;
+  flex: 1;
+  margin: 0 12px;
+  background: #eee;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.svc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.svc-option {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.svc-option:hover {
+  border-color: #e8a0ab;
+  background: #fdf2f4;
+}
+
+.svc-option.selected {
+  border-color: var(--primary-rose);
+  background: #fff0f3;
+}
+
+.svc-name { font-size: 14px; font-weight: 700; color: #111; }
+.svc-desc { font-size: 12px; color: #666; margin-top: 2px; }
+.svc-price { font-size: 12px; font-weight: 700; color: var(--primary-rose); }
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.field-input, .field-textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.field-input:focus, .field-textarea:focus {
+  border-color: var(--primary-rose);
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.time-btn {
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.time-btn.selected {
+  background: var(--primary-rose);
+  color: white;
+  border-color: var(--primary-rose);
+}
+
+.summary-box {
+  background: var(--pale-pink);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-pink);
+  font-size: 12px;
+  color: #444;
+  margin-bottom: 16px;
+}
+
+.summary-box span { color: var(--primary-rose); font-weight: 600; }
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.back-btn {
+  border: none;
+  background: none;
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-text {
+    padding: 20px 24px 60px;
+    text-align: center;
+  }
+  .hero-btns, .hero-divider {
+    justify-content: center;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cta-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 36px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav, .nav-cta {
+    display: none;
+  }
+  #mobileMenuBtn {
+    display: block;
+  }
+  .hero-title, .hero-title-italic {
+    font-size: 44px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header>
+    <div class="container nav-inner">
+      <!-- Logo -->
+      <a href="#" class="logo-wrap">
+        <div class="logo-circle">
+          <span class="logo-k">K</span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">KEY NAILS</span>
+          <span class="logo-sub">NAIL STUDIO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav>
+        <a href="#servicios">SERVICIOS</a>
+        <a href="#diseños">DISEÑOS</a>
+        <a href="#nosotros">NOSOTROS</a>
+        <a href="#galeria">GALERÍA</a>
+        <a href="#contacto">CONTACTO</a>
+      </nav>
+
+      <!-- Desktop CTA Button -->
+      <div class="nav-cta">
+        <button class="btn-rose" onclick="openModal()">
+          <i class="fa-brands fa-whatsapp"></i> AGENDA TU CITA
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" onclick="toggleMenu()" aria-label="Abrir Menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu">
+      <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+      <a href="#diseños" onclick="toggleMenu()">Diseños</a>
+      <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+      <a href="#galeria" onclick="toggleMenu()">Galería</a>
+      <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+      <button class="btn-rose" onclick="openModal(); toggleMenu()">
+        <i class="fa-brands fa-whatsapp"></i> AGENDA TU CITA
+      </button>
+    </div>
+  </header>
+
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <!-- Hero Left: Emblem Logo from Assets -->
+    <div class="hero-art">
+      <div class="hero-img-wrap">
+        <img src="assets/logo_hero.jpg" alt="Key Nails Logo Emblem" class="hero-logo-img">
+      </div>
+    </div>
+
+    <!-- Hero Right: Headline & CTA -->
+    <div class="hero-text">
+      <h1 class="hero-title">Tu estilo,<br>
+        <span class="hero-title-italic">nuestra inspiración</span>
+      </h1>
+      
+      <div class="hero-divider">
+        <span>♥</span>
+      </div>
+
+      <p class="hero-desc">
+        Diseñamos cada detalle para que tus uñas hablen de ti.
+      </p>
+
+      <div class="hero-btns">
+        <button class="btn-rose" onclick="openModal()">
+          <i class="fa-brands fa-whatsapp"></i> AGENDA POR WHATSAPP
+        </button>
+        <a href="#servicios" class="btn-outline">VER SERVICIOS</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- NUESTROS SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <h2 class="section-title">NUESTROS SERVICIOS</h2>
+      <div class="section-divider">
+        <span>♥</span>
+      </div>
+
+      <div class="cards">
+        <!-- Card 1 -->
+        <div class="card card-plain">
+          <div class="card-icon">
+            <i class="fa-solid fa-bottle-droplet"></i>
+          </div>
+          <h3>UÑAS</h3>
+          <p>Manicura, gel, acrílicas y diseños personalizados para cada ocasión.</p>
+          <div class="card-line"></div>
+        </div>
+
+        <!-- Card 2 (Highlight) -->
+        <div class="card card-highlight">
+          <div class="card-icon">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <h3>EXCLUSIVIDAD</h3>
+          <p>Productos premium y técnicas avanzadas para resultados impecables.</p>
+          <div class="card-line"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card card-plain">
+          <div class="card-icon">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <h3>CUIDADO</h3>
+          <p>Salud y belleza en cada servicio, porque tus uñas merecen lo mejor.</p>
+          <div class="card-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DISEÑOS QUE ENAMORAN (GALERÍA) -->
+  <section class="gallery" id="diseños">
+    <div class="container">
+      <h2 class="section-title">DISEÑOS QUE ENAMORAN</h2>
+      <div class="section-divider">
+        <span>♥</span>
+      </div>
+
+      <div class="gallery-grid" id="galeria">
+        <div class="gallery-item">
+          <img src="assets/nail1.png" alt="Diseño Francés Elegante">
+          <div class="overlay"><span>Diseño Francés</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/nail2.png" alt="Detalles Dorados">
+          <div class="overlay"><span>Detalles Dorados</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/nail3.png" alt="Ombré Rosado">
+          <div class="overlay"><span>Ombré Rosado</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/nail4.png" alt="Acrílicas Esculpidas">
+          <div class="overlay"><span>Acrílicas Esculpidas</span></div>
+        </div>
+      </div>
+
+      <div class="insta-btn">
+        <a href="https://instagram.com" target="_blank" class="btn-outline">
+          <i class="fa-brands fa-instagram" style="margin-right: 8px;"></i> SÍGUENOS EN INSTAGRAM
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCIA, ARTE Y PASIÓN (NOSOTROS) -->
+  <section class="about" id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img src="assets/salon.png" alt="Interior Salón Key Nails Studio">
+        </div>
+
+        <div class="about-content">
+          <h2>EXPERIENCIA,<br>ARTE Y PASIÓN</h2>
+          <div class="about-divider">
+            <span>♥</span>
+          </div>
+
+          <p>En Key Nails, cada servicio es más que belleza, es una experiencia creada para ti.</p>
+
+          <div class="check-list">
+            <div class="check-item">
+              <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+              <span>Atención personalizada.</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+              <span>Ambiente cómodo y elegante.</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+              <span>Resultados que destacan tu esencia.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BANNER CITA HOY -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>¡Agenda tu cita hoy!</h2>
+          <p>Déjanos consentirte con el servicio que realza tu belleza.</p>
+        </div>
+        <button class="cta-btn" onclick="openModal()">
+          <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> AGENDA POR WHATSAPP
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Social -->
+        <div>
+          <a href="#" class="logo-wrap" style="margin-bottom: 16px;">
+            <div class="logo-circle">
+              <span class="logo-k">K</span>
+            </div>
+            <div class="logo-text">
+              <span class="logo-name">KEY NAILS</span>
+              <span class="logo-sub">NAIL STUDIO</span>
+            </div>
+          </a>
+          <div class="social-row">
+            <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://tiktok.com" target="_blank" class="social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Enlaces -->
+        <div class="footer-col">
+          <h4>ENLACES</h4>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#diseños">Diseños</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Contáctanos -->
+        <div class="footer-col">
+          <h4>CONTÁCTANOS</h4>
+          <ul class="contact-list">
+            <li><i class="fa-brands fa-whatsapp"></i><span>+57 310 617 3888</span></li>
+            <li><i class="fa-brands fa-instagram"></i><span>@key.nails.studio</span></li>
+            <li><i class="fa-solid fa-location-dot"></i><span>Cra 15 #42-25 Chapineros, Cali</span></li>
+            <li><i class="fa-regular fa-clock"></i><span>Lunes a Sábado<br>9:00 a.m. – 7:00 p.m.</span></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Mapa Google Embed Real -->
+        <div class="footer-col">
+          <h4>UBICACIÓN</h4>
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.527376662456!2d-76.518659!3d3.440268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a6833b769f3b%3A0x6b1070857b2b0000!2sCra.%2015%20%2342-25%2C%20Chapinero%2C%20Cali%2C%20Valle%20del%20Cauca!5e0!2m3!1ses!2sco!4v1700000000000!5m2!1ses!2sco" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Key Nails. Todos los derechos reservados.</p>
+        <p>Diseñado con <i class="fa-solid fa-heart"></i> para realzar tu esencia.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button class="wa-float" onclick="openModal()" aria-label="Agendar por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+
+
+  <!-- BOOKING MODAL (AGENDAMIENTO EN LÍNEA PASO A PASO) -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        <h3>Agendar Cita en Línea</h3>
+        <p>Completa estos rápidos pasos para reservar tu espacio</p>
+      </div>
+
+      <!-- Step Bar -->
+      <div class="step-bar">
+        <div class="step-indicator">
+          <span class="step-badge active" id="sb1">1</span>
+          <span class="step-label active" id="sl1">Servicio</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-indicator">
+          <span class="step-badge pending" id="sb2">2</span>
+          <span class="step-label pending" id="sl2">Fecha y Hora</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-indicator">
+          <span class="step-badge pending" id="sb3">3</span>
+          <span class="step-label pending" id="sl3">Tus Datos</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Selección de Servicio -->
+      <div class="modal-body" id="step1">
+        <p style="font-size: 13.5px; font-weight: 700; color: #333; margin-bottom: 14px;">Selecciona el servicio que deseas:</p>
+        <div class="svc-list">
+          <div class="svc-option" onclick="selectSvc(this,'Manicura Tradicional','$25.000 COP')">
+            <div>
+              <div class="svc-name">Manicura Tradicional</div>
+              <div class="svc-desc">Limpieza, exfoliación y esmaltado clásico.</div>
+            </div>
+            <div class="svc-price">$25.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Manicura Semipermanente','$45.000 COP')">
+            <div>
+              <div class="svc-name">Semipermanente</div>
+              <div class="svc-desc">Duración de hasta 21 días con secado UV.</div>
+            </div>
+            <div class="svc-price">$45.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Uñas Acrílicas','$80.000 COP')">
+            <div>
+              <div class="svc-name">Uñas Acrílicas</div>
+              <div class="svc-desc">Esculpidas o con tips según tu largo deseado.</div>
+            </div>
+            <div class="svc-price">$80.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Soft Gel / Polygel','$65.000 COP')">
+            <div>
+              <div class="svc-name">Soft Gel / Polygel</div>
+              <div class="svc-desc">Extensión ligera y natural con acabado flexible.</div>
+            </div>
+            <div class="svc-price">$65.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Diseños Personalizados / Nail Art','Cotización previa')">
+            <div>
+              <div class="svc-name">Diseños Personalizados</div>
+              <div class="svc-desc">Cristales, mano alzada, efectos 3D y foils.</div>
+            </div>
+            <div class="svc-price">Cotización</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Retiro / Mantenimiento','$20.000 COP')">
+            <div>
+              <div class="svc-name">Retiro / Mantenimiento</div>
+              <div class="svc-desc">Retiro seguro sin dañar la uña natural.</div>
+            </div>
+            <div class="svc-price">$20.000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Fecha y Hora -->
+      <div class="modal-body hidden" id="step2">
+        <div style="margin-bottom: 16px;">
+          <label class="field-label">Selecciona la Fecha:</label>
+          <input type="date" id="bookingDate" class="field-input">
+        </div>
+        <div>
+          <label class="field-label">Horarios Disponibles:</label>
+          <div class="time-grid" id="timeGrid">
+            <!-- Dinámicamente cargados según Lunes-Viernes (desde 1:00 PM) o Fin de Semana (desde 8:00 AM) -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="back-btn" onclick="goStep(1)"><i class="fa-solid fa-chevron-left"></i> Atrás</button>
+          <button class="btn-rose" onclick="gotoStep3()">Continuar <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Datos de Contacto -->
+      <div class="modal-body hidden" id="step3">
+        <div class="summary-box">
+          <p><strong>Servicio:</strong> <span id="sumSvc">--</span></p>
+          <p><strong>Fecha:</strong> <span id="sumDate">--</span></p>
+          <p><strong>Hora:</strong> <span id="sumTime">--</span></p>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label class="field-label">Nombre Completo *</label>
+          <input type="text" id="clientName" class="field-input" placeholder="Ej. María García">
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label class="field-label">Teléfono / WhatsApp *</label>
+          <input type="tel" id="clientPhone" class="field-input" placeholder="Ej. 310 123 4567">
+        </div>
+        <div>
+          <label class="field-label">Notas adicionales (Opcional)</label>
+          <textarea id="clientNotes" class="field-textarea" rows="2" placeholder="Ej. Llevo uñas para retiro..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="back-btn" onclick="goStep(2)"><i class="fa-solid fa-chevron-left"></i> Atrás</button>
+          <button class="btn-rose" onclick="sendToWhatsApp()">
+            <i class="fa-brands fa-whatsapp"></i> ENVIAR A WHATSAPP
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script>
+/* Key Nails Studio - Interactive Script */
+
+// Toggle Mobile Navigation Menu
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) {
+    menu.classList.toggle('open');
+  }
+}
+
+// Modal Control
+function openModal() {
+  const modal = document.getElementById('modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    goStep(1);
+  }
+}
+
+function closeModal() {
+  const modal = document.getElementById('modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+}
+
+// Close Modal on Background Click & Handle Date Change
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('modal');
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+  }
+
+  // Set default date picker to tomorrow & attach change event listener
+  const bookingDate = document.getElementById('bookingDate');
+  if (bookingDate) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const yyyy = tomorrow.getFullYear();
+    const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    const dd = String(tomorrow.getDate()).padStart(2, '0');
+    bookingDate.min = `${yyyy}-${mm}-${dd}`;
+    bookingDate.value = `${yyyy}-${mm}-${dd}`;
+    
+    // Update available time slots based on default date
+    updateTimeSlots(bookingDate.value);
+
+    // Listen for date changes
+    bookingDate.addEventListener('change', (e) => {
+      updateTimeSlots(e.target.value);
+    });
+  }
+});
+
+// Update Available Time Slots (Mon-Fri: >= 1:00 PM | Sat-Sun: From 8:00 AM)
+function updateTimeSlots(dateString) {
+  const timeGrid = document.getElementById('timeGrid');
+  if (!timeGrid) return;
+
+  selectedTime = ''; // Reset selection
+
+  const parts = dateString.split('-');
+  // Year, Month (0-indexed), Day
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const dayOfWeek = d.getDay(); // 0: Sunday, 6: Saturday, 1-5: Mon-Fri
+
+  const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+
+  let availableTimes = [];
+
+  if (isWeekend) {
+    // Weekend: All day starting 8:00 AM
+    availableTimes = [
+      '08:00 AM', '09:30 AM', '11:00 AM', 
+      '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM'
+    ];
+  } else {
+    // Monday to Friday: Only from 1:00 PM onwards
+    availableTimes = [
+      '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM', '06:30 PM'
+    ];
+  }
+
+  timeGrid.innerHTML = '';
+  availableTimes.forEach(timeStr => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'time-btn';
+    btn.textContent = timeStr;
+    btn.onclick = function() { selectTime(this, timeStr); };
+    timeGrid.appendChild(btn);
+  });
+}
+
+// Step Navigation & Booking Logic
+let selectedSvc = '';
+let selectedTime = '';
+
+function goStep(stepNumber) {
+  ['step1', 'step2', 'step3'].forEach((id, index) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.toggle('hidden', index + 1 !== stepNumber);
+    }
+  });
+
+  for (let i = 1; i <= 3; i++) {
+    const badge = document.getElementById('sb' + i);
+    const label = document.getElementById('sl' + i);
+    if (badge && label) {
+      if (i < stepNumber) {
+        badge.className = 'step-badge done';
+        label.className = 'step-label active';
+      } else if (i === stepNumber) {
+        badge.className = 'step-badge active';
+        label.className = 'step-label active';
+      } else {
+        badge.className = 'step-badge pending';
+        label.className = 'step-label pending';
+      }
+    }
+  }
+}
+
+function selectSvc(element, serviceName) {
+  document.querySelectorAll('.svc-option').forEach(opt => opt.classList.remove('selected'));
+  element.classList.add('selected');
+  selectedSvc = serviceName;
+  setTimeout(() => goStep(2), 250);
+}
+
+function selectTime(element, timeString) {
+  document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('selected'));
+  element.classList.add('selected');
+  selectedTime = timeString;
+}
+
+function gotoStep3() {
+  const dateValue = document.getElementById('bookingDate').value;
+  if (!dateValue) {
+    alert('Por favor selecciona una fecha para tu cita.');
+    return;
+  }
+  if (!selectedTime) {
+    alert('Por favor selecciona un horario disponible.');
+    return;
+  }
+
+  const parts = dateValue.split('-');
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  
+  document.getElementById('sumSvc').textContent = selectedSvc || 'Servicio Personalizado';
+  document.getElementById('sumDate').textContent = d.toLocaleDateString('es-ES', dateOptions);
+  document.getElementById('sumTime').textContent = selectedTime;
+  
+  goStep(3);
+}
+
+function sendToWhatsApp() {
+  const clientName = document.getElementById('clientName').value.trim();
+  const clientPhone = document.getElementById('clientPhone').value.trim();
+  const clientNotes = document.getElementById('clientNotes').value.trim();
+
+  if (!clientName) {
+    alert('Por favor ingresa tu nombre completo.');
+    return;
+  }
+  if (!clientPhone) {
+    alert('Por favor ingresa tu teléfono.');
+    return;
+  }
+
+  let rawDate = document.getElementById('sumDate').textContent;
+  if (rawDate) {
+    rawDate = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
+  }
+
+  // Unicode Escape Sequences for Emojis to guarantee 100% UTF-8 compatibility
+  let message = "\u2728 \u00A1Hola, Key Nails Studio!\n\n";
+  message += "Quisiera agendar una cita. Les comparto mis datos:\n\n";
+  message += "\uD83D\uDC64 Nombre: " + clientName + "\n";
+  message += "\uD83D\uDCF1 Tel\u00E9fono: " + clientPhone + "\n";
+  message += "\uD83D\uDC85 Servicio: " + selectedSvc + "\n";
+  message += "\uD83D\uDCC5 Fecha: " + rawDate + "\n";
+  message += "\uD83D\uDD50 Hora: " + selectedTime + "\n";
+  if (clientNotes) {
+    message += "\uD83D\uDCDD Notas: " + clientNotes + "\n";
+  }
+  message += "\n\u00BFPodr\u00EDan confirmarme la disponibilidad para esta fecha y hora?\n\n";
+  message += "\uD83D\uDC97 \u00A1Muchas gracias! Quedo atento a su confirmaci\u00F3n.";
+
+  const targetUrl = "https://wa.me/573232252775?text=" + encodeURIComponent(message);
+  window.open(targetUrl, '_blank');
+  closeModal();
+}
+
+</script>
+
+  <!-- WhatsApp Message Builder -->
+  <script>
+    function sendToWhatsApp() {
+      var name  = document.getElementById('clientName').value.trim();
+      var phone = document.getElementById('clientPhone').value.trim();
+      var notes = document.getElementById('clientNotes').value.trim();
+
+      if (!name)  { alert('Por favor ingresa tu nombre completo.'); return; }
+      if (!phone) { alert('Por favor ingresa tu teléfono.'); return; }
+
+      var rawDate = document.getElementById('sumDate').textContent || '';
+      if (rawDate) rawDate = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
+
+      var msg = '';
+      msg += 'Hola, Key Nails Studio!\n\n';
+      msg += 'Quisiera agendar una cita. Les comparto mis datos:\n\n';
+      msg += '- Nombre: ' + name + '\n';
+      msg += '- Telefono: ' + phone + '\n';
+      msg += '- Servicio: ' + selectedSvc + '\n';
+      msg += '- Fecha: ' + rawDate + '\n';
+      msg += '- Hora: ' + selectedTime + '\n';
+      if (notes) {
+        msg += '- Notas: ' + notes + '\n';
+      }
+      msg += '\nPodrian confirmarme la disponibilidad para esta fecha y hora?\n\n';
+      msg += 'Muchas gracias! Quedo atento a su confirmacion.';
+
+      window.open('https://wa.me/573232252775?text=' + encodeURIComponent(msg), '_blank');
+      closeModal();
+    }
+  </script>
+</body>
+</html>
