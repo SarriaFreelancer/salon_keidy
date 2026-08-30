@@ -5,558 +5,458 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Key Nails Studio | Tu estilo, nuestra inspiración</title>
   
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <!-- CSS Principal del Proyecto -->
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <!-- HEADER / NAVBAR -->
   <header>
-    <div class="container" style="height: 80px; display: flex; align-items: center; justify-content: space-between;">
-      
-      <!-- LOGO -->
-      <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-        <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #e8a0ab; display: flex; align-items: center; justify-content: center; background: #fdf2f4;">
-          <span class="font-serif-title" style="font-size: 24px; font-weight: bold; color: #b85466;">K</span>
+    <div class="container nav-inner">
+      <!-- Logo -->
+      <a href="#" class="logo-wrap">
+        <div class="logo-circle">
+          <span class="logo-k">K</span>
         </div>
-        <div style="display: flex; flex-direction: column;">
-          <span class="font-serif-title" style="font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #111; text-transform: uppercase; line-height: 1.2;">KEY NAILS</span>
-          <span style="font-size: 10px; letter-spacing: 2px; color: #b85466; text-transform: uppercase; font-weight: 600;">NAIL STUDIO</span>
+        <div class="logo-text">
+          <span class="logo-name">KEY NAILS</span>
+          <span class="logo-sub">NAIL STUDIO</span>
         </div>
       </a>
 
-      <!-- DESKTOP NAVIGATION -->
-      <nav class="md:flex" style="display: none; align-items: center; gap: 32px;">
-        <a href="#servicios" class="nav-link">SERVICIOS</a>
-        <a href="#diseños" class="nav-link">DISEÑOS</a>
-        <a href="#nosotros" class="nav-link">NOSOTROS</a>
-        <a href="#galeria" class="nav-link">GALERÍA</a>
-        <a href="#contacto" class="nav-link">CONTACTO</a>
+      <!-- Desktop Navigation -->
+      <nav>
+        <a href="#servicios">SERVICIOS</a>
+        <a href="#diseños">DISEÑOS</a>
+        <a href="#nosotros">NOSOTROS</a>
+        <a href="#galeria">GALERÍA</a>
+        <a href="#contacto">CONTACTO</a>
       </nav>
 
-      <!-- CTA BUTTON NAV -->
-      <div class="md:flex" style="display: none;">
-        <button onclick="openBookingModal()" class="btn btn-primary-rose">
-          <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 16px;"></i>
-          AGENDA TU CITA
+      <!-- Desktop CTA Button -->
+      <div class="nav-cta">
+        <button class="btn-rose" onclick="openModal()">
+          <i class="fa-brands fa-whatsapp"></i> AGENDA TU CITA
         </button>
       </div>
 
-      <!-- MOBILE MENU BUTTON -->
-      <div class="md:hidden">
-        <button id="mobileMenuBtn" style="background: none; border: none; font-size: 24px; color: #b85466; cursor: pointer; padding: 8px;">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" onclick="toggleMenu()" aria-label="Abrir Menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
 
-    <!-- MOBILE MENU DROPDOWN -->
-    <div id="mobileMenu" class="hidden md:hidden" style="background: white; border-bottom: 1px solid #fae1e6; padding: 16px 20px;">
-      <a href="#servicios" class="nav-link" style="display: block; padding: 8px 0;">Servicios</a>
-      <a href="#diseños" class="nav-link" style="display: block; padding: 8px 0;">Diseños</a>
-      <a href="#nosotros" class="nav-link" style="display: block; padding: 8px 0;">Nosotros</a>
-      <a href="#galeria" class="nav-link" style="display: block; padding: 8px 0;">Galería</a>
-      <a href="#contacto" class="nav-link" style="display: block; padding: 8px 0;">Contacto</a>
-      <button onclick="openBookingModal()" class="btn btn-primary-rose" style="width: 100%; margin-top: 12px;">
-        <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i>
-        AGENDA TU CITA
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu">
+      <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+      <a href="#diseños" onclick="toggleMenu()">Diseños</a>
+      <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+      <a href="#galeria" onclick="toggleMenu()">Galería</a>
+      <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+      <button class="btn-rose" onclick="openModal(); toggleMenu()">
+        <i class="fa-brands fa-whatsapp"></i> AGENDA TU CITA
       </button>
     </div>
   </header>
 
 
   <!-- HERO SECTION -->
-  <section style="padding: 80px 0; background: radial-gradient(circle at 30% 30%, #fdf2f4 0%, #ffffff 70%); border-bottom: 1px solid #fae1e6;">
-    <div class="container">
-      <div class="grid lg:grid-cols-12" style="align-items: center; gap: 48px;">
-        
-        <!-- LEFT HERO: EMBLEM LOGO -->
-        <div class="lg:col-span-5" style="display: flex; justify-center: center; margin: 0 auto;">
-          <div class="emblem-outer">
-            <div class="emblem-inner">
-              <span class="font-serif-title" style="font-size: 110px; font-weight: bold; color: #b85466; line-height: 1;">K</span>
-              <h2 class="font-serif-title" style="font-size: 28px; font-weight: bold; letter-spacing: 3px; color: #111; text-transform: uppercase; margin-top: 4px;">KEY NAILS</h2>
-              <p style="font-size: 11px; letter-spacing: 3px; color: #b85466; font-weight: 600; text-transform: uppercase; margin-top: 2px;">NAIL STUDIO</p>
-              <div style="color: #b85466; font-size: 12px; margin-top: 12px;">
-                <i class="fa-solid fa-heart"></i>
-              </div>
-            </div>
-          </div>
-        </div>
+  <section class="hero">
+    <!-- Hero Left: Emblem Logo from Assets -->
+    <div class="hero-art">
+      <div class="hero-img-wrap">
+        <img src="assets/logo_hero.jpg" alt="Key Nails Logo Emblem" class="hero-logo-img">
+      </div>
+    </div>
 
-        <!-- RIGHT HERO: TEXT & CTA -->
-        <div class="lg:col-span-7" style="text-align: center;">
-          <h1 class="font-serif-title" style="font-size: 52px; font-weight: 400; color: #111; line-height: 1.15;">
-            Tu estilo, <br />
-            <span class="font-serif-title" style="font-style: italic; color: #b85466;">nuestra inspiración</span>
-          </h1>
-          
-          <div class="divider-line">
-            <span style="color: #b85466; font-size: 12px;"><i class="fa-solid fa-heart"></i></span>
-          </div>
+    <!-- Hero Right: Headline & CTA -->
+    <div class="hero-text">
+      <h1 class="hero-title">Tu estilo,<br>
+        <span class="hero-title-italic">nuestra inspiración</span>
+      </h1>
+      
+      <div class="hero-divider">
+        <span>♥</span>
+      </div>
 
-          <p style="font-size: 18px; color: #666; font-weight: 300; margin-bottom: 28px; max-width: 550px; margin-left: auto; margin-right: auto;">
-            Diseñamos cada detalle para que tus uñas hablen de ti.
-          </p>
+      <p class="hero-desc">
+        Diseñamos cada detalle para que tus uñas hablen de ti.
+      </p>
 
-          <!-- ACTION BUTTONS -->
-          <div class="flex flex-col md:flex-row" style="gap: 16px; justify-content: center;">
-            <button onclick="openBookingModal()" class="btn btn-primary-rose" style="padding: 16px 36px; font-size: 13px;">
-              <i class="fa-brands fa-whatsapp" style="font-size: 18px; margin-right: 8px;"></i>
-              AGENDA POR WHATSAPP
-            </button>
-            <a href="#servicios" class="btn btn-outline-rose" style="padding: 16px 36px; font-size: 13px;">
-              VER SERVICIOS
-            </a>
-          </div>
-        </div>
-
+      <div class="hero-btns">
+        <button class="btn-rose" onclick="openModal()">
+          <i class="fa-brands fa-whatsapp"></i> AGENDA POR WHATSAPP
+        </button>
+        <a href="#servicios" class="btn-outline">VER SERVICIOS</a>
       </div>
     </div>
   </section>
 
 
-  <!-- NUESTROS SERVICIOS SECTION -->
-  <section id="servicios" style="padding: 80px 0; background: #ffffff;">
+  <!-- NUESTROS SERVICIOS -->
+  <section class="services" id="servicios">
     <div class="container">
-      
-      <!-- TITLE -->
-      <div style="text-align: center; margin-bottom: 56px;">
-        <h2 class="font-serif-title" style="font-size: 36px; font-weight: 600; letter-spacing: 2px; color: #b85466; text-transform: uppercase;">
-          NUESTROS SERVICIOS
-        </h2>
-        <div class="divider-line">
-          <span style="color: #b85466; font-size: 12px;"><i class="fa-solid fa-heart"></i></span>
-        </div>
+      <h2 class="section-title">NUESTROS SERVICIOS</h2>
+      <div class="section-divider">
+        <span>♥</span>
       </div>
 
-      <!-- CARDS GRID -->
-      <div class="grid md:grid-cols-3" style="gap: 32px;">
-        
-        <!-- CARD 1 -->
-        <div class="service-card">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
-            <div style="width: 64px; height: 64px; border-radius: 50%; background: #fdf2f4; display: flex; align-items: center; justify-content: center; color: #b85466; font-size: 28px;">
-              <i class="fa-solid fa-bottle-droplet"></i>
-            </div>
-            <h3 class="font-serif-title" style="font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #111; text-transform: uppercase;">UÑAS</h3>
-            <p style="font-size: 14px; color: #666; font-weight: 300;">
-              Manicura, gel, acrílicas y diseños personalizados para cada ocasión.
-            </p>
+      <div class="cards">
+        <!-- Card 1 -->
+        <div class="card card-plain">
+          <div class="card-icon">
+            <i class="fa-solid fa-bottle-droplet"></i>
           </div>
-          <div style="width: 48px; height: 2px; background: #e8a0ab; margin-top: 24px;"></div>
+          <h3>UÑAS</h3>
+          <p>Manicura, gel, acrílicas y diseños personalizados para cada ocasión.</p>
+          <div class="card-line"></div>
         </div>
 
-        <!-- CARD 2 (HIGHLIGHTED) -->
-        <div class="service-card service-card-highlight">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
-            <div style="width: 64px; height: 64px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; color: #b85466; font-size: 28px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-              <i class="fa-solid fa-gem"></i>
-            </div>
-            <h3 class="font-serif-title" style="font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #111; text-transform: uppercase;">EXCLUSIVIDAD</h3>
-            <p style="font-size: 14px; color: #666; font-weight: 300;">
-              Productos premium y técnicas avanzadas para resultados impecables.
-            </p>
+        <!-- Card 2 (Highlight) -->
+        <div class="card card-highlight">
+          <div class="card-icon">
+            <i class="fa-solid fa-gem"></i>
           </div>
-          <div style="width: 48px; height: 2px; background: #e8a0ab; margin-top: 24px;"></div>
+          <h3>EXCLUSIVIDAD</h3>
+          <p>Productos premium y técnicas avanzadas para resultados impecables.</p>
+          <div class="card-line"></div>
         </div>
 
-        <!-- CARD 3 -->
-        <div class="service-card">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
-            <div style="width: 64px; height: 64px; border-radius: 50%; background: #fdf2f4; display: flex; align-items: center; justify-content: center; color: #b85466; font-size: 28px;">
-              <i class="fa-solid fa-hand-holding-heart"></i>
-            </div>
-            <h3 class="font-serif-title" style="font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #111; text-transform: uppercase;">CUIDADO</h3>
-            <p style="font-size: 14px; color: #666; font-weight: 300;">
-              Salud y belleza en cada servicio, porque tus uñas merecen lo mejor.
-            </p>
+        <!-- Card 3 -->
+        <div class="card card-plain">
+          <div class="card-icon">
+            <i class="fa-solid fa-hand-holding-heart"></i>
           </div>
-          <div style="width: 48px; height: 2px; background: #e8a0ab; margin-top: 24px;"></div>
+          <h3>CUIDADO</h3>
+          <p>Salud y belleza en cada servicio, porque tus uñas merecen lo mejor.</p>
+          <div class="card-line"></div>
         </div>
-
       </div>
-
     </div>
   </section>
 
 
-  <!-- DISEÑOS QUE ENAMORAN (GALLERY) SECTION -->
-  <section id="diseños" style="padding: 80px 0; background: #fcf6f7; border-top: 1px solid #fae1e6;">
+  <!-- DISEÑOS QUE ENAMORAN (GALERÍA) -->
+  <section class="gallery" id="diseños">
     <div class="container">
-      
-      <!-- TITLE -->
-      <div style="text-align: center; margin-bottom: 56px;">
-        <h2 class="font-serif-title" style="font-size: 36px; font-weight: 600; letter-spacing: 2px; color: #b85466; text-transform: uppercase;">
-          DISEÑOS QUE ENAMORAN
-        </h2>
-        <div class="divider-line">
-          <span style="color: #b85466; font-size: 12px;"><i class="fa-solid fa-heart"></i></span>
+      <h2 class="section-title">DISEÑOS QUE ENAMORAN</h2>
+      <div class="section-divider">
+        <span>♥</span>
+      </div>
+
+      <div class="gallery-grid" id="galeria">
+        <div class="gallery-item">
+          <img src="assets/nail1.png" alt="Diseño Francés Elegante">
+          <div class="overlay"><span>Diseño Francés</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/nail2.png" alt="Detalles Dorados">
+          <div class="overlay"><span>Detalles Dorados</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/nail3.png" alt="Ombré Rosado">
+          <div class="overlay"><span>Ombré Rosado</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/nail4.png" alt="Acrílicas Esculpidas">
+          <div class="overlay"><span>Acrílicas Esculpidas</span></div>
         </div>
       </div>
 
-      <!-- GALLERY GRID (4 IMAGES) -->
-      <div class="grid grid-cols-1 md:grid-cols-4" style="gap: 20px; margin-bottom: 40px;">
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Nail Design 1">
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80" alt="Nail Design 2">
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80" alt="Nail Design 3">
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Nail Design 4">
-        </div>
-      </div>
-
-      <!-- INSTAGRAM CTA -->
-      <div style="text-align: center;">
-        <a href="https://instagram.com" target="_blank" class="btn btn-outline-rose">
-          <i class="fa-brands fa-instagram" style="font-size: 16px; margin-right: 8px;"></i>
-          SÍGUENOS EN INSTAGRAM
+      <div class="insta-btn">
+        <a href="https://instagram.com" target="_blank" class="btn-outline">
+          <i class="fa-brands fa-instagram" style="margin-right: 8px;"></i> SÍGUENOS EN INSTAGRAM
         </a>
       </div>
-
     </div>
   </section>
 
 
-  <!-- EXPERIENCIA, ARTE Y PASIÓN (NOSOTROS) SECTION -->
-  <section id="nosotros" style="padding: 80px 0; background: #ffffff; border-top: 1px solid #fae1e6;">
+  <!-- EXPERIENCIA, ARTE Y PASIÓN (NOSOTROS) -->
+  <section class="about" id="nosotros">
     <div class="container">
-      <div class="grid lg:grid-cols-12" style="align-items: center; gap: 48px;">
-        
-        <!-- LEFT: SALON INTERIOR IMAGE -->
-        <div class="lg:col-span-6">
-          <div style="position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 4px solid #ffffff;">
-            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" alt="Interior Key Nails Studio" style="width: 100%; height: 380px; object-fit: cover; display: block;">
-            <!-- OVERLAY LOGO SIMULATION -->
-            <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">
-              <div style="background: rgba(255,255,255,0.92); border-radius: 16px; padding: 20px 32px; text-align: center; border: 1px solid #fae1e6;">
-                <span class="font-serif-title" style="font-size: 32px; font-weight: bold; color: #b85466; line-height: 1;">K</span>
-                <h3 class="font-serif-title" style="font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #111; text-transform: uppercase;">KEY NAILS</h3>
-                <p style="font-size: 9px; letter-spacing: 2px; color: #b85466; text-transform: uppercase; font-weight: 600;">NAIL STUDIO</p>
-              </div>
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img src="assets/salon.png" alt="Interior Salón Key Nails Studio">
+        </div>
+
+        <div class="about-content">
+          <h2>EXPERIENCIA,<br>ARTE Y PASIÓN</h2>
+          <div class="about-divider">
+            <span>♥</span>
+          </div>
+
+          <p>En Key Nails, cada servicio es más que belleza, es una experiencia creada para ti.</p>
+
+          <div class="check-list">
+            <div class="check-item">
+              <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+              <span>Atención personalizada.</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+              <span>Ambiente cómodo y elegante.</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+              <span>Resultados que destacan tu esencia.</span>
             </div>
           </div>
         </div>
-
-        <!-- RIGHT: TEXT & HIGHLIGHTS -->
-        <div class="lg:col-span-6">
-          <h2 class="font-serif-title" style="font-size: 36px; font-weight: 600; letter-spacing: 2px; color: #b85466; text-transform: uppercase;">
-            EXPERIENCIA, ARTE Y PASIÓN
-          </h2>
-          <div style="display: flex; align-items: center; gap: 12px; margin: 12px 0 20px 0;">
-            <div style="height: 1px; width: 40px; background-color: #e8a0ab;"></div>
-            <span style="color: #b85466; font-size: 12px;"><i class="fa-solid fa-heart"></i></span>
-          </div>
-          <p style="font-size: 16px; color: #666; font-weight: 300; margin-bottom: 24px;">
-            En Key Nails, cada servicio es más que belleza, es una experiencia creada para ti.
-          </p>
-
-          <!-- CHECKPOINTS -->
-          <div style="display: flex; flex-direction: column; gap: 16px;">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <div style="width: 24px; height: 24px; border-radius: 50%; background: #fae1e6; color: #b85466; display: flex; align-items: center; justify-content: center; font-size: 12px;">
-                <i class="fa-solid fa-check"></i>
-              </div>
-              <span style="font-size: 14px; font-weight: 500; color: #333;">Atención personalizada.</span>
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <div style="width: 24px; height: 24px; border-radius: 50%; background: #fae1e6; color: #b85466; display: flex; align-items: center; justify-content: center; font-size: 12px;">
-                <i class="fa-solid fa-check"></i>
-              </div>
-              <span style="font-size: 14px; font-weight: 500; color: #333;">Ambiente cómodo y elegante.</span>
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <div style="width: 24px; height: 24px; border-radius: 50%; background: #fae1e6; color: #b85466; display: flex; align-items: center; justify-content: center; font-size: 12px;">
-                <i class="fa-solid fa-check"></i>
-              </div>
-              <span style="font-size: 14px; font-weight: 500; color: #333;">Resultados que destacan tu esencia.</span>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
 
   <!-- BANNER CITA HOY -->
-  <section style="padding: 48px 0; background: #fcf6f7;">
+  <section class="cta-banner">
     <div class="container">
-      <div style="background: linear-gradient(90deg, #e58897 0%, #d46f80 50%, #c75c6e 100%); border-radius: 24px; padding: 48px; color: white; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; text-align: center;" class="md:flex-row">
-        <div style="text-align: left;">
-          <h2 class="font-serif-title" style="font-size: 40px; font-weight: bold; margin-bottom: 8px;">¡Agenda tu cita hoy!</h2>
-          <p style="font-size: 15px; font-weight: 300; opacity: 0.95;">
-            Déjanos consentirte con el servicio que realza tu belleza.
-          </p>
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>¡Agenda tu cita hoy!</h2>
+          <p>Déjanos consentirte con el servicio que realza tu belleza.</p>
         </div>
-
-        <div>
-          <button onclick="openBookingModal()" class="btn" style="background: white; color: #b85466; padding: 16px 32px; font-size: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            <i class="fa-brands fa-whatsapp" style="font-size: 18px; margin-right: 8px;"></i>
-            AGENDA POR WHATSAPP
-          </button>
-        </div>
+        <button class="cta-btn" onclick="openModal()">
+          <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> AGENDA POR WHATSAPP
+        </button>
       </div>
     </div>
   </section>
 
 
   <!-- FOOTER -->
-  <footer id="contacto" style="background: #fcf6f7; border-top: 1px solid #fae1e6; padding-top: 64px; padding-bottom: 32px; color: #666;">
+  <footer id="contacto">
     <div class="container">
-      <div class="grid md:grid-cols-4" style="gap: 40px; padding-bottom: 48px; border-bottom: 1px solid #fae1e6;">
-        
-        <!-- COL 1: LOGO & SOCIAL -->
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #e8a0ab; display: flex; align-items: center; justify-content: center; background: #fdf2f4;">
-              <span class="font-serif-title" style="font-size: 24px; font-weight: bold; color: #b85466;">K</span>
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Social -->
+        <div>
+          <a href="#" class="logo-wrap" style="margin-bottom: 16px;">
+            <div class="logo-circle">
+              <span class="logo-k">K</span>
             </div>
-            <div style="display: flex; flex-direction: column;">
-              <span class="font-serif-title" style="font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #111; text-transform: uppercase;">KEY NAILS</span>
-              <span style="font-size: 10px; letter-spacing: 2px; color: #b85466; text-transform: uppercase; font-weight: 600;">NAIL STUDIO</span>
+            <div class="logo-text">
+              <span class="logo-name">KEY NAILS</span>
+              <span class="logo-sub">NAIL STUDIO</span>
             </div>
-          </div>
-          <div style="display: flex; gap: 12px; margin-top: 8px;">
-            <a href="https://instagram.com" target="_blank" style="width: 36px; height: 36px; border-radius: 50%; background: #fae1e6; color: #b85466; display: flex; align-items: center; justify-content: center; text-decoration: none;">
-              <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://facebook.com" target="_blank" style="width: 36px; height: 36px; border-radius: 50%; background: #fae1e6; color: #b85466; display: flex; align-items: center; justify-content: center; text-decoration: none;">
-              <i class="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="https://tiktok.com" target="_blank" style="width: 36px; height: 36px; border-radius: 50%; background: #fae1e6; color: #b85466; display: flex; align-items: center; justify-content: center; text-decoration: none;">
-              <i class="fa-brands fa-tiktok"></i>
-            </a>
+          </a>
+          <div class="social-row">
+            <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://tiktok.com" target="_blank" class="social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
           </div>
         </div>
 
-        <!-- COL 2: ENLACES -->
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <h4 class="font-serif-title" style="font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #111; text-transform: uppercase;">ENLACES</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
-            <li><a href="#servicios" style="color: #666; text-decoration: none;">Servicios</a></li>
-            <li><a href="#diseños" style="color: #666; text-decoration: none;">Diseños</a></li>
-            <li><a href="#nosotros" style="color: #666; text-decoration: none;">Nosotros</a></li>
-            <li><a href="#galeria" style="color: #666; text-decoration: none;">Galería</a></li>
-            <li><a href="#contacto" style="color: #666; text-decoration: none;">Contacto</a></li>
+        <!-- Col 2: Enlaces -->
+        <div class="footer-col">
+          <h4>ENLACES</h4>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#diseños">Diseños</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
           </ul>
         </div>
 
-        <!-- COL 3: CONTÁCTANOS -->
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <h4 class="font-serif-title" style="font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #111; text-transform: uppercase;">CONTÁCTANOS</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
-            <li style="display: flex; align-items: center; gap: 10px;">
-              <i class="fa-brands fa-whatsapp" style="color: #b85466;"></i>
-              <span>+57 310 617 3888</span>
-            </li>
-            <li style="display: flex; align-items: center; gap: 10px;">
-              <i class="fa-brands fa-instagram" style="color: #b85466;"></i>
-              <span>@key.nails.studio</span>
-            </li>
-            <li style="display: flex; align-items: center; gap: 10px;">
-              <i class="fa-solid fa-location-dot" style="color: #b85466;"></i>
-              <span>Buenaventura, Valle del Cauca</span>
-            </li>
-            <li style="display: flex; align-items: flex-start; gap: 10px;">
-              <i class="fa-regular fa-clock" style="color: #b85466; margin-top: 2px;"></i>
-              <span>Lunes a Sábado <br />9:00 a.m. - 7:00 p.m.</span>
-            </li>
+        <!-- Col 3: Contáctanos -->
+        <div class="footer-col">
+          <h4>CONTÁCTANOS</h4>
+          <ul class="contact-list">
+            <li><i class="fa-brands fa-whatsapp"></i><span>+57 310 617 3888</span></li>
+            <li><i class="fa-brands fa-instagram"></i><span>@key.nails.studio</span></li>
+            <li><i class="fa-solid fa-location-dot"></i><span>Cra 15 #42-25 Chapineros, Cali</span></li>
+            <li><i class="fa-regular fa-clock"></i><span>Lunes a Sábado<br>9:00 a.m. – 7:00 p.m.</span></li>
           </ul>
         </div>
 
-        <!-- COL 4: UBICACIÓN MAP -->
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <h4 class="font-serif-title" style="font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #111; text-transform: uppercase;">UBICACIÓN</h4>
-          <div style="border-radius: 12px; overflow: hidden; border: 1px solid #fae1e6; height: 110px; position: relative;">
-            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=400&q=80" alt="Mapa Ubicación" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;">
-            <div style="position: absolute; inset: 0; background: rgba(184, 84, 102, 0.15); display: flex; align-items: center; justify-content: center;">
-              <div style="background: rgba(255,255,255,0.9); padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: bold; color: #b85466;">
-                <i class="fa-solid fa-location-dot"></i> Buenaventura, Valle
-              </div>
-            </div>
+        <!-- Col 4: Mapa Google Embed Real -->
+        <div class="footer-col">
+          <h4>UBICACIÓN</h4>
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.527376662456!2d-76.518659!3d3.440268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a6833b769f3b%3A0x6b1070857b2b0000!2sCra.%2015%20%2342-25%2C%20Chapinero%2C%20Cali%2C%20Valle%20del%20Cauca!5e0!2m3!1ses!2sco!4v1700000000000!5m2!1ses!2sco" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
           </div>
         </div>
-
       </div>
 
-      <!-- COPYRIGHT FOOTER -->
-      <div style="padding-top: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #888;" class="flex-col md:flex-row">
+      <div class="footer-bottom">
         <p>© 2025 Key Nails. Todos los derechos reservados.</p>
-        <p style="display: flex; align-items: center; gap: 4px;">
-          Diseñado con <i class="fa-solid fa-heart" style="color: #b85466;"></i> para realzar tu esencia.
-        </p>
+        <p>Diseñado con <i class="fa-solid fa-heart"></i> para realzar tu esencia.</p>
       </div>
-
     </div>
   </footer>
 
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <button onclick="openBookingModal()" class="whatsapp-float" aria-label="Agendar por WhatsApp">
+  <button class="wa-float" onclick="openModal()" aria-label="Agendar por WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </button>
 
 
-  <!-- BOOKING MODAL (PASO A PASO) -->
-  <div id="bookingModal" class="modal-overlay hidden">
-    <div class="modal-content">
-      
-      <!-- MODAL HEADER -->
-      <div style="background: linear-gradient(135deg, #e58897 0%, #c75c6e 100%); padding: 24px; color: white; text-align: center; position: relative;">
-        <button onclick="closeBookingModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: white; font-size: 20px; cursor: pointer;">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <h3 class="font-serif-title" style="font-size: 24px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Agendar Cita en Línea</h3>
-        <p style="font-size: 12px; opacity: 0.9; margin-top: 4px;">Completa estos rápidos pasos para reservar tu espacio</p>
+  <!-- BOOKING MODAL (AGENDAMIENTO EN LÍNEA PASO A PASO) -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        <h3>Agendar Cita en Línea</h3>
+        <p>Completa estos rápidos pasos para reservar tu espacio</p>
       </div>
 
-      <!-- STEP INDICATORS -->
-      <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #fdf9fa; border-bottom: 1px solid #fae1e6; font-size: 12px;">
-        <div class="step-indicator" style="display: flex; align-items: center; gap: 8px;">
-          <span class="step-badge" style="width: 24px; height: 24px; border-radius: 50%; background: #b85466; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</span>
-          <span class="step-label" style="font-weight: 600; color: #b85466;">Servicio</span>
+      <!-- Step Bar -->
+      <div class="step-bar">
+        <div class="step-indicator">
+          <span class="step-badge active" id="sb1">1</span>
+          <span class="step-label active" id="sl1">Servicio</span>
         </div>
-        <div style="height: 1px; flex: 1; margin: 0 12px; background: #eee;"></div>
-        <div class="step-indicator" style="display: flex; align-items: center; gap: 8px;">
-          <span class="step-badge" style="width: 24px; height: 24px; border-radius: 50%; background: #eee; color: #666; display: flex; align-items: center; justify-content: center; font-weight: bold;">2</span>
-          <span class="step-label" style="color: #888;">Fecha y Hora</span>
+        <div class="step-sep"></div>
+        <div class="step-indicator">
+          <span class="step-badge pending" id="sb2">2</span>
+          <span class="step-label pending" id="sl2">Fecha y Hora</span>
         </div>
-        <div style="height: 1px; flex: 1; margin: 0 12px; background: #eee;"></div>
-        <div class="step-indicator" style="display: flex; align-items: center; gap: 8px;">
-          <span class="step-badge" style="width: 24px; height: 24px; border-radius: 50%; background: #eee; color: #666; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</span>
-          <span class="step-label" style="color: #888;">Tus Datos</span>
+        <div class="step-sep"></div>
+        <div class="step-indicator">
+          <span class="step-badge pending" id="sb3">3</span>
+          <span class="step-label pending" id="sl3">Tus Datos</span>
         </div>
       </div>
 
-      <!-- MODAL BODY / STEPS CONTENT -->
-      <div style="padding: 24px;">
-        
-        <!-- STEP 1: SELECT SERVICE -->
-        <div id="step1Content" style="display: flex; flex-direction: column; gap: 16px;">
-          <p style="font-size: 14px; font-weight: 600; color: #333;">Selecciona el servicio que deseas:</p>
-
-          <div style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; max-height: 280px; overflow-y: auto; padding-right: 4px;">
-            
-            <div onclick="selectService('Manicura Tradicional', '25.000')" data-service="Manicura Tradicional" class="service-option" style="border: 1px solid #ddd; border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <h4 style="font-size: 14px; font-weight: bold; color: #111;">Manicura Tradicional</h4>
-                <p style="font-size: 12px; color: #666; margin-top: 2px;">Limpieza, exfoliación y esmaltado clásico.</p>
-              </div>
-              <span style="font-size: 12px; font-weight: bold; color: #b85466; margin-top: 8px;">$25.000 COP</span>
+      <!-- Step 1: Selección de Servicio -->
+      <div class="modal-body" id="step1">
+        <p style="font-size: 13.5px; font-weight: 700; color: #333; margin-bottom: 14px;">Selecciona el servicio que deseas:</p>
+        <div class="svc-list">
+          <div class="svc-option" onclick="selectSvc(this,'Manicura Tradicional','$25.000 COP')">
+            <div>
+              <div class="svc-name">Manicura Tradicional</div>
+              <div class="svc-desc">Limpieza, exfoliación y esmaltado clásico.</div>
             </div>
-
-            <div onclick="selectService('Manicura Semipermanente', '45.000')" data-service="Manicura Semipermanente" class="service-option" style="border: 1px solid #ddd; border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <h4 style="font-size: 14px; font-weight: bold; color: #111;">Semipermanente</h4>
-                <p style="font-size: 12px; color: #666; margin-top: 2px;">Duración prolongada de hasta 21 días con secado UV.</p>
-              </div>
-              <span style="font-size: 12px; font-weight: bold; color: #b85466; margin-top: 8px;">$45.000 COP</span>
+            <div class="svc-price">$25.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Manicura Semipermanente','$45.000 COP')">
+            <div>
+              <div class="svc-name">Semipermanente</div>
+              <div class="svc-desc">Duración de hasta 21 días con secado UV.</div>
             </div>
-
-            <div onclick="selectService('Uñas Acrílicas', '80.000')" data-service="Uñas Acrílicas" class="service-option" style="border: 1px solid #ddd; border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <h4 style="font-size: 14px; font-weight: bold; color: #111;">Uñas Acrílicas</h4>
-                <p style="font-size: 12px; color: #666; margin-top: 2px;">Esculpidas o con tips según tu largo deseado.</p>
-              </div>
-              <span style="font-size: 12px; font-weight: bold; color: #b85466; margin-top: 8px;">$80.000 COP</span>
+            <div class="svc-price">$45.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Uñas Acrílicas','$80.000 COP')">
+            <div>
+              <div class="svc-name">Uñas Acrílicas</div>
+              <div class="svc-desc">Esculpidas o con tips según tu largo deseado.</div>
             </div>
-
-            <div onclick="selectService('Soft Gel / Gel', '65.000')" data-service="Soft Gel / Gel" class="service-option" style="border: 1px solid #ddd; border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <h4 style="font-size: 14px; font-weight: bold; color: #111;">Soft Gel / Polygel</h4>
-                <p style="font-size: 12px; color: #666; margin-top: 2px;">Extensión ligera y natural con acabado flexible.</p>
-              </div>
-              <span style="font-size: 12px; font-weight: bold; color: #b85466; margin-top: 8px;">$65.000 COP</span>
+            <div class="svc-price">$80.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Soft Gel / Polygel','$65.000 COP')">
+            <div>
+              <div class="svc-name">Soft Gel / Polygel</div>
+              <div class="svc-desc">Extensión ligera y natural con acabado flexible.</div>
             </div>
-
+            <div class="svc-price">$65.000</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Diseños Personalizados / Nail Art','Cotización previa')">
+            <div>
+              <div class="svc-name">Diseños Personalizados</div>
+              <div class="svc-desc">Cristales, mano alzada, efectos 3D y foils.</div>
+            </div>
+            <div class="svc-price">Cotización</div>
+          </div>
+          <div class="svc-option" onclick="selectSvc(this,'Retiro / Mantenimiento','$20.000 COP')">
+            <div>
+              <div class="svc-name">Retiro / Mantenimiento</div>
+              <div class="svc-desc">Retiro seguro sin dañar la uña natural.</div>
+            </div>
+            <div class="svc-price">$20.000</div>
           </div>
         </div>
-
-        <!-- STEP 2: SELECT DATE & TIME -->
-        <div id="step2Content" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
-          <div>
-            <label for="bookingDate" style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 4px;">Selecciona la Fecha:</label>
-            <input type="date" id="bookingDate" style="width: 100%; border: 1px solid #ccc; border-radius: 10px; padding: 10px; font-size: 14px;">
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px;">Horarios Disponibles:</label>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-              <button type="button" onclick="selectTimeSlot(this, '09:00 AM')" class="time-slot-btn" style="border: 1px solid #ccc; background: white; border-radius: 8px; padding: 8px; font-size: 12px; cursor: pointer;">09:00 AM</button>
-              <button type="button" onclick="selectTimeSlot(this, '10:30 AM')" class="time-slot-btn" style="border: 1px solid #ccc; background: white; border-radius: 8px; padding: 8px; font-size: 12px; cursor: pointer;">10:30 AM</button>
-              <button type="button" onclick="selectTimeSlot(this, '12:00 PM')" class="time-slot-btn" style="border: 1px solid #ccc; background: white; border-radius: 8px; padding: 8px; font-size: 12px; cursor: pointer;">12:00 PM</button>
-              <button type="button" onclick="selectTimeSlot(this, '02:00 PM')" class="time-slot-btn" style="border: 1px solid #ccc; background: white; border-radius: 8px; padding: 8px; font-size: 12px; cursor: pointer;">02:00 PM</button>
-              <button type="button" onclick="selectTimeSlot(this, '03:30 PM')" class="time-slot-btn" style="border: 1px solid #ccc; background: white; border-radius: 8px; padding: 8px; font-size: 12px; cursor: pointer;">03:30 PM</button>
-              <button type="button" onclick="selectTimeSlot(this, '05:00 PM')" class="time-slot-btn" style="border: 1px solid #ccc; background: white; border-radius: 8px; padding: 8px; font-size: 12px; cursor: pointer;">05:00 PM</button>
-            </div>
-          </div>
-
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
-            <button type="button" onclick="goToStep(1)" style="border: none; background: none; font-size: 12px; color: #666; cursor: pointer;">
-              <i class="fa-solid fa-chevron-left"></i> Atrás
-            </button>
-            <button type="button" onclick="validateAndGoToStep3()" class="btn btn-primary-rose" style="padding: 10px 24px; font-size: 12px;">
-              Continuar <i class="fa-solid fa-chevron-right" style="margin-left: 4px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- STEP 3: CUSTOMER DATA & CONFIRMATION -->
-        <div id="step3Content" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
-          <!-- Summary Box -->
-          <div style="background: #fdf2f4; border-radius: 12px; padding: 14px; border: 1px solid #fae1e6; font-size: 12px; color: #444;">
-            <p><strong>Servicio:</strong> <span id="summaryService" style="color: #b85466;">--</span></p>
-            <p><strong>Fecha:</strong> <span id="summaryDate" style="color: #b85466;">--</span></p>
-            <p><strong>Hora:</strong> <span id="summaryTime" style="color: #b85466;">--</span></p>
-          </div>
-
-          <div>
-            <label for="clientName" style="display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 4px;">Nombre Completo *</label>
-            <input type="text" id="clientName" placeholder="Ej. María García" style="width: 100%; border: 1px solid #ccc; border-radius: 10px; padding: 8px 12px; font-size: 14px;">
-          </div>
-
-          <div>
-            <label for="clientPhone" style="display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 4px;">Teléfono / WhatsApp *</label>
-            <input type="tel" id="clientPhone" placeholder="Ej. 310 123 4567" style="width: 100%; border: 1px solid #ccc; border-radius: 10px; padding: 8px 12px; font-size: 14px;">
-          </div>
-
-          <div>
-            <label for="clientNotes" style="display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 4px;">Notas o diseño deseado (Opcional)</label>
-            <textarea id="clientNotes" rows="2" placeholder="Ej. Llevo uñas acrílicas para retiro..." style="width: 100%; border: 1px solid #ccc; border-radius: 10px; padding: 8px 12px; font-size: 14px;"></textarea>
-          </div>
-
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
-            <button type="button" onclick="goToStep(2)" style="border: none; background: none; font-size: 12px; color: #666; cursor: pointer;">
-              <i class="fa-solid fa-chevron-left"></i> Atrás
-            </button>
-            <button type="button" onclick="submitBookingToWhatsApp()" class="btn btn-primary-rose" style="padding: 12px 24px; font-size: 12px;">
-              <i class="fa-brands fa-whatsapp" style="margin-right: 6px; font-size: 16px;"></i> ENVIAR A WHATSAPP
-            </button>
-          </div>
-        </div>
-
       </div>
 
+      <!-- Step 2: Fecha y Hora -->
+      <div class="modal-body hidden" id="step2">
+        <div style="margin-bottom: 16px;">
+          <label class="field-label">Selecciona la Fecha:</label>
+          <input type="date" id="bookingDate" class="field-input">
+        </div>
+        <div>
+          <label class="field-label">Horarios Disponibles:</label>
+          <div class="time-grid" id="timeGrid">
+            <!-- Dinámicamente cargados según Lunes-Viernes (desde 1:00 PM) o Fin de Semana (desde 8:00 AM) -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="back-btn" onclick="goStep(1)"><i class="fa-solid fa-chevron-left"></i> Atrás</button>
+          <button class="btn-rose" onclick="gotoStep3()">Continuar <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Datos de Contacto -->
+      <div class="modal-body hidden" id="step3">
+        <div class="summary-box">
+          <p><strong>Servicio:</strong> <span id="sumSvc">--</span></p>
+          <p><strong>Fecha:</strong> <span id="sumDate">--</span></p>
+          <p><strong>Hora:</strong> <span id="sumTime">--</span></p>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label class="field-label">Nombre Completo *</label>
+          <input type="text" id="clientName" class="field-input" placeholder="Ej. María García">
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label class="field-label">Teléfono / WhatsApp *</label>
+          <input type="tel" id="clientPhone" class="field-input" placeholder="Ej. 310 123 4567">
+        </div>
+        <div>
+          <label class="field-label">Notas adicionales (Opcional)</label>
+          <textarea id="clientNotes" class="field-textarea" rows="2" placeholder="Ej. Llevo uñas para retiro..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="back-btn" onclick="goStep(2)"><i class="fa-solid fa-chevron-left"></i> Atrás</button>
+          <button class="btn-rose" onclick="sendToWhatsApp()">
+            <i class="fa-brands fa-whatsapp"></i> ENVIAR A WHATSAPP
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Custom Scripts -->
-  <script src="script.js"></script>
+  <!-- Main JavaScript File -->
+  <script src="script.js" charset="UTF-8"></script>
+
+  <!-- WhatsApp Message Builder -->
+  <script>
+    function sendToWhatsApp() {
+      var name  = document.getElementById('clientName').value.trim();
+      var phone = document.getElementById('clientPhone').value.trim();
+      var notes = document.getElementById('clientNotes').value.trim();
+
+      if (!name)  { alert('Por favor ingresa tu nombre completo.'); return; }
+      if (!phone) { alert('Por favor ingresa tu teléfono.'); return; }
+
+      var rawDate = document.getElementById('sumDate').textContent || '';
+      if (rawDate) rawDate = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
+
+      var msg = '';
+      msg += 'Hola, Key Nails Studio!\n\n';
+      msg += 'Quisiera agendar una cita. Les comparto mis datos:\n\n';
+      msg += '- Nombre: ' + name + '\n';
+      msg += '- Telefono: ' + phone + '\n';
+      msg += '- Servicio: ' + selectedSvc + '\n';
+      msg += '- Fecha: ' + rawDate + '\n';
+      msg += '- Hora: ' + selectedTime + '\n';
+      if (notes) {
+        msg += '- Notas: ' + notes + '\n';
+      }
+      msg += '\nPodrian confirmarme la disponibilidad para esta fecha y hora?\n\n';
+      msg += 'Muchas gracias! Quedo atento a su confirmacion.';
+
+      window.open('https://wa.me/573232252775?text=' + encodeURIComponent(msg), '_blank');
+      closeModal();
+    }
+  </script>
 </body>
 </html>

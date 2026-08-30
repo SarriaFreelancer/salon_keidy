@@ -1,222 +1,200 @@
-// Key Nails - JavaScript Interactive Controller
-// Phone number for WhatsApp bookings
-const WHATSAPP_PHONE = '573106173888';
+/* Key Nails Studio - Interactive Script */
 
-// State management for booking modal
-let currentStep = 1;
-let selectedService = '';
-let selectedServicePrice = '';
-let selectedDate = '';
-let selectedTime = '';
+// Toggle Mobile Navigation Menu
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) {
+    menu.classList.toggle('open');
+  }
+}
 
+// Modal Control
+function openModal() {
+  const modal = document.getElementById('modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    goStep(1);
+  }
+}
+
+function closeModal() {
+  const modal = document.getElementById('modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+}
+
+// Close Modal on Background Click & Handle Date Change
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Menu Toggle
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  
-  if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+  const modal = document.getElementById('modal');
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
     });
   }
 
-  // Set default date as tomorrow
-  const dateInput = document.getElementById('bookingDate');
-  if (dateInput) {
+  // Set default date picker to tomorrow & attach change event listener
+  const bookingDate = document.getElementById('bookingDate');
+  if (bookingDate) {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const yyyy = tomorrow.getFullYear();
     const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
     const dd = String(tomorrow.getDate()).padStart(2, '0');
-    dateInput.min = `${yyyy}-${mm}-${dd}`;
-    dateInput.value = `${yyyy}-${mm}-${dd}`;
-  }
+    bookingDate.min = `${yyyy}-${mm}-${dd}`;
+    bookingDate.value = `${yyyy}-${mm}-${dd}`;
+    
+    // Update available time slots based on default date
+    updateTimeSlots(bookingDate.value);
 
-  // Smooth scroll links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        targetEl.scrollIntoView({
-          behavior: 'smooth'
-        });
-        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-          mobileMenu.classList.add('hidden');
-        }
-      }
+    // Listen for date changes
+    bookingDate.addEventListener('change', (e) => {
+      updateTimeSlots(e.target.value);
     });
-  });
+  }
 });
 
-// Modal Control Functions
-function openBookingModal(defaultService = '') {
-  const modal = document.getElementById('bookingModal');
-  if (modal) {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-    
-    // Reset or pre-select step
-    if (defaultService) {
-      selectService(defaultService);
-    } else {
-      goToStep(1);
+// Update Available Time Slots (Mon-Fri: >= 1:00 PM | Sat-Sun: From 8:00 AM)
+function updateTimeSlots(dateString) {
+  const timeGrid = document.getElementById('timeGrid');
+  if (!timeGrid) return;
+
+  selectedTime = ''; // Reset selection
+
+  const parts = dateString.split('-');
+  // Year, Month (0-indexed), Day
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const dayOfWeek = d.getDay(); // 0: Sunday, 6: Saturday, 1-5: Mon-Fri
+
+  const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+
+  let availableTimes = [];
+
+  if (isWeekend) {
+    // Weekend: All day starting 8:00 AM
+    availableTimes = [
+      '08:00 AM', '09:30 AM', '11:00 AM', 
+      '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM'
+    ];
+  } else {
+    // Monday to Friday: Only from 1:00 PM onwards
+    availableTimes = [
+      '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM', '06:30 PM'
+    ];
+  }
+
+  timeGrid.innerHTML = '';
+  availableTimes.forEach(timeStr => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'time-btn';
+    btn.textContent = timeStr;
+    btn.onclick = function() { selectTime(this, timeStr); };
+    timeGrid.appendChild(btn);
+  });
+}
+
+// Step Navigation & Booking Logic
+let selectedSvc = '';
+let selectedTime = '';
+
+function goStep(stepNumber) {
+  ['step1', 'step2', 'step3'].forEach((id, index) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.toggle('hidden', index + 1 !== stepNumber);
+    }
+  });
+
+  for (let i = 1; i <= 3; i++) {
+    const badge = document.getElementById('sb' + i);
+    const label = document.getElementById('sl' + i);
+    if (badge && label) {
+      if (i < stepNumber) {
+        badge.className = 'step-badge done';
+        label.className = 'step-label active';
+      } else if (i === stepNumber) {
+        badge.className = 'step-badge active';
+        label.className = 'step-label active';
+      } else {
+        badge.className = 'step-badge pending';
+        label.className = 'step-label pending';
+      }
     }
   }
 }
 
-function closeBookingModal() {
-  const modal = document.getElementById('bookingModal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = 'auto';
-  }
+function selectSvc(element, serviceName) {
+  document.querySelectorAll('.svc-option').forEach(opt => opt.classList.remove('selected'));
+  element.classList.add('selected');
+  selectedSvc = serviceName;
+  setTimeout(() => goStep(2), 250);
 }
 
-// Step Navigation
-function goToStep(step) {
-  currentStep = step;
-  
-  // Update step visual indicators
-  document.querySelectorAll('.step-indicator').forEach((el, idx) => {
-    const stepNum = idx + 1;
-    const badge = el.querySelector('.step-badge');
-    const label = el.querySelector('.step-label');
-    
-    if (stepNum === step) {
-      badge.classList.remove('bg-gray-200', 'text-gray-600');
-      badge.classList.add('bg-[#d67b8c]', 'text-white');
-      label.classList.add('font-semibold', 'text-[#b85466]');
-    } else if (stepNum < step) {
-      badge.classList.remove('bg-gray-200', 'text-gray-600', 'bg-[#d67b8c]');
-      badge.classList.add('bg-[#fae1e6]', 'text-[#b85466]');
-      label.classList.remove('font-semibold');
-    } else {
-      badge.classList.remove('bg-[#d67b8c]', 'text-white', 'bg-[#fae1e6]');
-      badge.classList.add('bg-gray-200', 'text-gray-600');
-      label.classList.remove('font-semibold', 'text-[#b85466]');
-    }
-  });
-
-  // Hide all step content panels
-  document.getElementById('step1Content').classList.add('hidden');
-  document.getElementById('step2Content').classList.add('hidden');
-  document.getElementById('step3Content').classList.add('hidden');
-
-  // Show active step
-  document.getElementById(`step${step}Content`).classList.remove('hidden');
+function selectTime(element, timeString) {
+  document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('selected'));
+  element.classList.add('selected');
+  selectedTime = timeString;
 }
 
-// Service Selection
-function selectService(serviceName, price = '') {
-  selectedService = serviceName;
-  selectedServicePrice = price;
-
-  // Highlight selected card visually
-  document.querySelectorAll('.service-option').forEach(card => {
-    if (card.dataset.service === serviceName) {
-      card.classList.add('border-[#d67b8c]', 'bg-[#fdf2f4]', 'ring-2', 'ring-[#d67b8c]');
-    } else {
-      card.classList.remove('border-[#d67b8c]', 'bg-[#fdf2f4]', 'ring-2', 'ring-[#d67b8c]');
-    }
-  });
-
-  // Automatically go to step 2 after brief delay
-  setTimeout(() => {
-    goToStep(2);
-  }, 200);
-}
-
-// Time Selection
-function selectTimeSlot(btn, time) {
-  selectedTime = time;
-  document.querySelectorAll('.time-slot-btn').forEach(b => {
-    b.classList.remove('bg-[#d67b8c]', 'text-white', 'border-[#d67b8c]');
-    b.classList.add('border-gray-200', 'hover:border-[#d67b8c]', 'text-gray-700');
-  });
-
-  btn.classList.remove('border-gray-200', 'hover:border-[#d67b8c]', 'text-gray-700');
-  btn.classList.add('bg-[#d67b8c]', 'text-white', 'border-[#d67b8c]');
-}
-
-// Validate Step 2 and proceed to Step 3
-function validateAndGoToStep3() {
-  const dateInput = document.getElementById('bookingDate').value;
-  if (!dateInput) {
+function gotoStep3() {
+  const dateValue = document.getElementById('bookingDate').value;
+  if (!dateValue) {
     alert('Por favor selecciona una fecha para tu cita.');
     return;
   }
   if (!selectedTime) {
-    alert('Por favor selecciona una hora disponible.');
+    alert('Por favor selecciona un horario disponible.');
     return;
   }
 
-  selectedDate = dateInput;
-  goToStep(3);
-
-  // Update summary in step 3
-  document.getElementById('summaryService').textContent = selectedService || 'Servicio Personalizado';
-  document.getElementById('summaryDate').textContent = formatDate(selectedDate);
-  document.getElementById('summaryTime').textContent = selectedTime;
+  const parts = dateValue.split('-');
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  
+  document.getElementById('sumSvc').textContent = selectedSvc || 'Servicio Personalizado';
+  document.getElementById('sumDate').textContent = d.toLocaleDateString('es-ES', dateOptions);
+  document.getElementById('sumTime').textContent = selectedTime;
+  
+  goStep(3);
 }
 
-// Helper to format YYYY-MM-DD to friendly Spanish date
-function formatDate(dateStr) {
-  if (!dateStr) return '';
-  const parts = dateStr.split('-');
-  const date = new Date(parts[0], parts[1] - 1, parts[2]);
-  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-  return date.toLocaleDateString('es-ES', options);
-}
-
-// Send Final Booking via WhatsApp
-function submitBookingToWhatsApp() {
+function sendToWhatsApp() {
   const clientName = document.getElementById('clientName').value.trim();
   const clientPhone = document.getElementById('clientPhone').value.trim();
   const clientNotes = document.getElementById('clientNotes').value.trim();
 
   if (!clientName) {
     alert('Por favor ingresa tu nombre completo.');
-    document.getElementById('clientName').focus();
     return;
   }
-
   if (!clientPhone) {
-    alert('Por favor ingresa tu número de teléfono.');
-    document.getElementById('clientPhone').focus();
+    alert('Por favor ingresa tu teléfono.');
     return;
   }
 
-  // Format date display
-  const formattedDate = formatDate(selectedDate);
-
-  // Build WhatsApp text
-  let message = `¡Hola *Key Nails Studio*! 💕✨\n`;
-  message += `Me gustaría agendar una cita con la siguiente información:\n\n`;
-  message += `👤 *Cliente:* ${clientName}\n`;
-  message += `📞 *Teléfono:* ${clientPhone}\n`;
-  message += `💅 *Servicio:* ${selectedService}\n`;
-  message += `📅 *Fecha:* ${formattedDate}\n`;
-  message += `⏰ *Hora:* ${selectedTime}\n`;
-  
-  if (clientNotes) {
-    message += `📝 *Notas adicionales:* ${clientNotes}\n`;
+  let rawDate = document.getElementById('sumDate').textContent;
+  if (rawDate) {
+    rawDate = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
   }
-  
-  message += `\nQuedo a la espera de su confirmación. ¡Muchas gracias! 💕`;
 
-  // Encode text for URL
-  const encodedMsg = encodeURIComponent(message);
-  const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedMsg}`;
+  // Unicode Escape Sequences for Emojis to guarantee 100% UTF-8 compatibility
+  let message = "\u2728 \u00A1Hola, Key Nails Studio!\n\n";
+  message += "Quisiera agendar una cita. Les comparto mis datos:\n\n";
+  message += "\uD83D\uDC64 Nombre: " + clientName + "\n";
+  message += "\uD83D\uDCF1 Tel\u00E9fono: " + clientPhone + "\n";
+  message += "\uD83D\uDC85 Servicio: " + selectedSvc + "\n";
+  message += "\uD83D\uDCC5 Fecha: " + rawDate + "\n";
+  message += "\uD83D\uDD50 Hora: " + selectedTime + "\n";
+  if (clientNotes) {
+    message += "\uD83D\uDCDD Notas: " + clientNotes + "\n";
+  }
+  message += "\n\u00BFPodr\u00EDan confirmarme la disponibilidad para esta fecha y hora?\n\n";
+  message += "\uD83D\uDC97 \u00A1Muchas gracias! Quedo atento a su confirmaci\u00F3n.";
 
-  // Open WhatsApp in new window
-  window.open(whatsappUrl, '_blank');
-
-  // Close modal
-  closeBookingModal();
+  const targetUrl = "https://wa.me/573232252775?text=" + encodeURIComponent(message);
+  window.open(targetUrl, '_blank');
+  closeModal();
 }
